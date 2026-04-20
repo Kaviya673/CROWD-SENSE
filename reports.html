@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    
+
+<!-- ============================= -->
+<!-- ✅ MAIN CONTENT -->
+<!-- ============================= -->
+<div class="main">
+
+    <h1>📊 Crowd Reports</h1>
+    <a href="javascript:history.back()" class="back-btn">← Back</a>
+    <button onclick="downloadReport()">
+        Download CSV Report
+    </button>
+
+    <table border="1" cellpadding="10" style="margin-top:20px; width:100%;">
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>People Count</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <!-- IMPORTANT -->
+        <tbody id="report-table"></tbody>
+    </table>
+
+</div>
+
+<!-- ============================= -->
+<!-- ✅ JAVASCRIPT -->
+<!-- ============================= -->
+<script>
+
+function loadReports() {
+    fetch("/report-data")
+        .then(response => response.json())
+        .then(data => {
+
+            let table = document.getElementById("report-table");
+            table.innerHTML = "";
+
+            // latest records first
+            data.reverse().forEach(row => {
+
+                let tr = `
+                    <tr>
+                        <td>${row.time}</td>
+                        <td>${row.count}</td>
+                        <td>${row.status}</td>
+                    </tr>
+                `;
+
+                table.innerHTML += tr;
+            });
+        });
+}
+
+function downloadReport() {
+    window.location.href = "/download-report";
+}
+setInterval(loadReports, 2000);
+loadReports();
+
+</script>
+
+</body>
+</html>

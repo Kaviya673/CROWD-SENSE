@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CrowdSense Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>CrowdSense</h2>
+
+    <ul class="menu">
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/camera-monitoring">Camera Monitoring</a></li>
+        <li><a href="/zone-monitoring">Zone Monitoring</a></li>
+        <li><a href="/heatmap">Heatmap</a></li>
+        <li><a href="/reports">Reports</a></li>
+    </ul>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <h1>DASHBOARD</h1>
+
+    <div class="cards">
+        <div class="card">
+            <h2>Total People</h2>
+            <h3 id="totalCount">0</h3>
+        </div>
+
+        <div class="card">
+            <h2>Density</h2>
+            <h3 id="density">0%</h3>
+        </div>
+
+        <div class="card">
+            <h2>Status</h2>
+            <h3 id="status">SAFE</h3>
+        </div>
+    </div>
+
+<div class="feature-grid">
+
+        <div class="feature"
+             onclick="window.location.href='/camera-monitoring'">
+            📷 Camera Monitoring
+        </div>
+
+        <div class="feature"
+             onclick="window.location.href='/zone-monitoring'">
+            🧭 Zone Monitoring
+        </div>
+        <div class="feature"
+             onclick="window.location.href='/reports'">
+            🧭Reports
+        </div>
+        <div class="feature"
+     onclick="window.location.href='/settings'">
+    ⚙ Settings
+</div>
+        
+        <div class="feature"
+             onclick="window.location.href='/heatmap'">
+            🔥 Heatmap
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function loadStats() {
+    fetch("/stats")
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("totalCount").innerText = data.count;
+        document.getElementById("density").innerText = data.density + "%";
+        document.getElementById("status").innerText = data.status;
+    });
+}
+
+setInterval(loadStats, 2000);
+loadStats();
+</script>
+
+</body>
+</html>

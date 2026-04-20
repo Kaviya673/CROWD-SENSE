@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alerts Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="main">
+
+    <div class="topbar">
+        <a href="javascript:history.back()" class="back-btn">← Back</a>
+
+        <h1>🚨 Alerts Panel</h1>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Camera</th>
+                <th>People Count</th>
+                <th>Density</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="alertsBody"></tbody>
+    </table>
+
+</div>
+
+<script>
+function loadAlerts() {
+    fetch("/stats")
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("alertsBody").innerHTML = `
+            <tr>
+                <td>Camera 1</td>
+                <td>${data.count}</td>
+                <td>${data.density}%</td>
+                <td>${data.status}</td>
+            </tr>
+        `;
+    });
+}
+
+setInterval(loadAlerts, 2000);
+loadAlerts();
+</script>
+
+</body>
+</html>

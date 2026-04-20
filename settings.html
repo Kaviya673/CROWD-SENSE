@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Settings - CrowdSense</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #0b1220;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .main {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            background: #00f5ff;
+            color: black;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.03);
+        }
+
+        .settings-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .settings-card {
+            background: #1f2937;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .settings-card h2 {
+            margin-top: 0;
+            color: #00f5ff;
+        }
+
+        .setting-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 250px;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #111827;
+            color: white;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            margin-top: 20px;
+            background: #00f5ff;
+            color: black;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- Back Button -->
+    <a href="javascript:history.back()" class="back-btn">← Back</a>
+
+    <h1>⚙ Settings</h1>
+
+    <div class="settings-container">
+
+        <!-- ========================= -->
+        <!-- DENSITY THRESHOLD SETTINGS -->
+        <!-- ========================= -->
+        <div class="settings-card">
+            <h2>Density Threshold Settings</h2>
+
+            <div class="setting-group">
+                <label>Safe Level (%)</label>
+                <input type="number" value="30">
+            </div>
+
+            <div class="setting-group">
+                <label>Warning Level (%)</label>
+                <input type="number" value="70">
+            </div>
+
+            <div class="setting-group">
+                <label>Critical Level (%)</label>
+                <input type="number" value="90">
+            </div>
+        </div>
+
+        <!-- ========================= -->
+        <!-- ZONE CAPACITY SETTINGS -->
+        <!-- ========================= -->
+        <div class="settings-card">
+            <h2>Zone Capacity Settings</h2>
+
+            <div class="setting-group">
+                <label>Zone A Maximum Capacity</label>
+                <input type="number" value="50">
+            </div>
+
+            <div class="setting-group">
+                <label>Zone B Maximum Capacity</label>
+                <input type="number" value="60">
+            </div>
+
+            <div class="setting-group">
+                <label>Zone C Maximum Capacity</label>
+                <input type="number" value="40">
+            </div>
+
+            <div class="setting-group">
+                <label>Zone D Maximum Capacity</label>
+                <input type="number" value="55">
+            </div>
+        </div>
+
+        <!-- SAVE BUTTON -->
+        <button class="save-btn" onclick="alert('Settings Saved Successfully')">
+            Save Settings
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

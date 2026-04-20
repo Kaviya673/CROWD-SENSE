@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Camera Monitoring</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="topbar">
+
+    <a href="javascript:history.back()" class="back-btn">← Back</a>
+    
+    
+
+</div>
+<div class="main">
+
+    <h1>📷 Camera Monitoring</h1>
+
+    <div class="camera-grid">
+
+        {% for i in range(total) %}
+        <div class="camera-card">
+            <h3>Camera {{ i + 1 }}</h3>
+
+            <img src="{{ url_for('video_stream', vid=i) }}" />
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

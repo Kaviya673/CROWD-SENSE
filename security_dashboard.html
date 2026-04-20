@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="main">
+
+    <div class="topbar">
+        
+
+        <h1>🛡 Security Dashboard</h1>
+
+        <button onclick="window.location.href='/logout'">
+            Logout
+        </button>
+    </div>
+
+    <h2>Live Alerts</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Camera</th>
+                <th>Count</th>
+                <th>Density</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="alertTable"></tbody>
+    </table>
+
+    <div class="feature-grid">
+
+        <div class="feature" onclick="location.href='/camera-monitoring'">
+            📷 Camera Monitoring
+        </div>
+
+        <div class="feature" onclick="location.href='/zone-monitoring'">
+            🧭 Zone Monitoring
+        </div>
+
+        <div class="feature" onclick="location.href='/heatmap'">
+            🔥 Heatmap
+        </div>
+
+        <div class="feature" onclick="location.href='/alerts'">
+            🚨 Alerts Panel
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function loadAlerts() {
+    fetch("/stats")
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("alertTable").innerHTML = `
+            <tr>
+                <td>Main Camera</td>
+                <td>${data.count}</td>
+                <td>${data.density}%</td>
+                <td>${data.status}</td>
+            </tr>
+        `;
+    });
+}
+
+setInterval(loadAlerts, 2000);
+loadAlerts();
+</script>
+
+</body>
+</html>

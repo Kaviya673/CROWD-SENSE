@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendee Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="main">
+
+    <div class="topbar">
+        
+
+        <h1>👥 Attendee Dashboard</h1>
+
+        <button onclick="window.location.href='/logout'">
+            Logout
+        </button>
+    </div>
+
+    <h2>Safe Zone Information</h2>
+
+    <div class="zone-container">
+
+        <div class="zone-card">
+            <h3>Zone A</h3>
+            <p>People: 12</p>
+            <p>Density: 25%</p>
+            <p>Status: SAFE</p>
+        </div>
+
+        <div class="zone-card">
+            <h3>Zone B</h3>
+            <p>People: 20</p>
+            <p>Density: 40%</p>
+            <p>Status: SAFE</p>
+        </div>
+
+        <div class="zone-card">
+            <h3>Zone C</h3>
+            <p>People: 35</p>
+            <p>Density: 65%</p>
+            <p>Status: WARNING</p>
+        </div>
+
+        <div class="zone-card">
+            <h3>Zone D</h3>
+            <p>People: 50</p>
+            <p>Density: 85%</p>
+            <p>Status: DANGER</p>
+        </div>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature" onclick="location.href='/zone-monitoring'">
+            🧭 Zone Monitoring
+        </div>
+
+        <div class="feature" onclick="location.href='/heatmap'">
+            🔥 Heatmap
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zone Monitoring</title>
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* ✅ BACK BUTTON */
+        .back-btn {
+            display: inline-block;
+            background: #00f5ff;
+            color: black;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.03);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .camera-block {
+            margin-bottom: 40px;
+        }
+
+        .zone-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .zone-box {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .bar {
+            width: 100%;
+            height: 10px;
+            background: #333;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .safe {
+            background: green;
+        }
+
+        .warning {
+            background: orange;
+        }
+
+        .danger {
+            background: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ✅ BACK BUTTON -->
+<a href="javascript:history.back()" class="back-btn">← Back</a>
+
+<h1>Zone Monitoring</h1>
+
+<!-- ✅ ZONE DATA -->
+<div id="zoneContainer"></div>
+
+<script>
+setInterval(() => {
+    fetch('/zone-data')
+    .then(res => res.json())
+    .then(data => {
+
+        let container = document.getElementById("zoneContainer");
+        container.innerHTML = "";
+
+        for (let cam in data) {
+
+            let camDiv = document.createElement("div");
+            camDiv.className = "camera-block";
+
+            camDiv.innerHTML = `<h2>${cam}</h2>`;
+
+            let grid = document.createElement("div");
+            grid.className = "zone-grid";
+
+            for (let z of ['A','B','C','D']) {
+
+                let d = data[cam][z];
+
+                let colorClass = "safe";
+                if (d.status === "WARNING") colorClass = "warning";
+                if (d.status === "DANGER") colorClass = "danger";
+
+                let zoneHTML = `
+                    <div class="zone-box">
+                        <h3>Zone ${z}</h3>
+                        <p>People: ${d.count}</p>
+                        <p>Density: ${d.density}%</p>
+                        <p>Status: ${d.status}</p>
+
+                        <div class="bar">
+                            <div class="bar-fill ${colorClass}" 
+                                 style="width:${d.density}%">
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                grid.innerHTML += zoneHTML;
+            }
+
+            camDiv.appendChild(grid);
+            container.appendChild(camDiv);
+        }
+
+    });
+}, 1000);
+</script>
+
+</body>
+</html>
